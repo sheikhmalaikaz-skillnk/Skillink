@@ -1,68 +1,38 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const Hero = () => {
-  const navigate = useNavigate()
-  const [keyword, setKeyword] = useState('')
-  const [location, setLocation] = useState('')
+const categories = [
+  { name: 'Technology', icon: '💻', color: 'bg-blue-50 text-blue-600' },
+  { name: 'Healthcare', icon: '🏥', color: 'bg-red-50 text-red-600' },
+  { name: 'Finance', icon: '💰', color: 'bg-green-50 text-green-600' },
+  { name: 'Education', icon: '📚', color: 'bg-yellow-50 text-yellow-600' },
+  { name: 'Marketing', icon: '📢', color: 'bg-purple-50 text-purple-600' },
+  { name: 'Design', icon: '🎨', color: 'bg-pink-50 text-pink-600' },
+]
 
-  const handleSearch = (e) => {
-    e.preventDefault()
-    const params = new URLSearchParams()
-    if (keyword) params.set('search', keyword)
-    if (location) params.set('location', location)
-    navigate(`/jobs?${params.toString()}`)
-  }
+const Categories = () => {
+  const navigate = useNavigate()
 
   return (
-    <section className="bg-gradient-to-br from-green-600 via-green-700 to-emerald-800 py-20 px-4">
-      <div className="max-w-4xl mx-auto text-center">
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-          Find Your Dream Job <span className="text-green-200">Today</span>
-        </h1>
-        <p className="text-green-100 text-lg mb-10 max-w-2xl mx-auto">
-          Browse top companies' job listings and find your dream job.
-        </p>
-
-        <form onSubmit={handleSearch} className="bg-white rounded-xl p-2 flex flex-col md:flex-row gap-2 max-w-3xl mx-auto shadow-xl">
-          <div className="flex-1 flex items-center gap-2 px-4">
-            <svg className="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input type="text" value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="Job title or keyword" className="w-full py-3 text-gray-700 outline-none text-sm" />
-          </div>
-          <div className="hidden md:block w-px bg-gray-200" />
-          <div className="flex-1 flex items-center gap-2 px-4">
-            <svg className="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Location" className="w-full py-3 text-gray-700 outline-none text-sm" />
-          </div>
-          <button type="submit" className="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold text-sm hover:bg-green-700 transition-colors whitespace-nowrap">
-            Search
-          </button>
-        </form>
-
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-6 md:gap-10 text-green-100">
-          <div className="text-center">
-            <p className="text-2xl font-bold text-white">10K+</p>
-            <p className="text-sm">Active Jobs</p>
-          </div>
-          <div className="w-px h-10 bg-green-400/40 hidden md:block" />
-          <div className="text-center">
-            <p className="text-2xl font-bold text-white">500+</p>
-            <p className="text-sm">Companies</p>
-          </div>
-          <div className="w-px h-10 bg-green-400/40 hidden md:block" />
-          <div className="text-center">
-            <p className="text-2xl font-bold text-white">5K+</p>
-            <p className="text-sm">Job Seekers</p>
-          </div>
+    <section className="py-16 px-4 bg-white">
+      <div className="max-w-7xl mx-auto">
+        <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">Search by Categories</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {categories.map((cat) => (
+            <button
+              key={cat.name}
+              onClick={() => navigate(`/jobs?search=${cat.name}`)}
+              className="flex flex-col items-center gap-3 p-6 rounded-xl border border-gray-100 hover:border-green-200 hover:shadow-md transition-all group"
+            >
+              <span className={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl ${cat.color} group-hover:scale-110 transition-transform`}>
+                {cat.icon}
+              </span>
+              <span className="text-sm font-medium text-gray-700">{cat.name}</span>
+            </button>
+          ))}
         </div>
       </div>
     </section>
   )
 }
 
-export default Hero
+export default Categories

@@ -9,8 +9,10 @@ export const AppProvider = ({ children }) => {
   const [jobs, setJobs] = useState([])
   const [loading, setLoading] = useState(true)
   const [user, setUser] = useState(null)
+  const [showAuthModal, setShowAuthModal] = useState(false)
+  const [authModalTab, setAuthModalTab] = useState('login')
+  const [authRedirect, setAuthRedirect] = useState(null)
 
-  // Fetch Jobs
   useEffect(() => {
     const fetchJobs = async () => {
       try {
@@ -27,22 +29,39 @@ export const AppProvider = ({ children }) => {
     fetchJobs()
   }, [])
 
-  // Check saved login
   useEffect(() => {
     const token = localStorage.getItem('token')
     if (token) {
       const storedUser = localStorage.getItem('user')
       if (storedUser) {
-        try { setUser(JSON.parse(storedUser)) } 
+        try { setUser(JSON.parse(storedUser)) }
         catch { localStorage.removeItem('user'); localStorage.removeItem('token') }
       }
     }
   }, [])
 
+  const openLogin = (redirect = null) => {
+    setAuthModalTab('login')
+    setAuthRedirect(redirect)
+    setShowAuthModal(true)
+  }
+
+  const openRegister = (redirect = null) => {
+    setAuthModalTab('register')
+    setAuthRedirect(redirect)
+    setShowAuthModal(true)
+  }
+
+  const closeAuthModal = () => {
+    setShowAuthModal(false)
+    setAuthRedirect(null)
+  }
+
   const loginUser = (userData, token) => {
     setUser(userData)
     localStorage.setItem('user', JSON.stringify(userData))
     localStorage.setItem('token', token)
+    closeAuthModal()
   }
 
   const logoutUser = () => {
@@ -52,7 +71,13 @@ export const AppProvider = ({ children }) => {
   }
 
   return (
-    <AppContext.Provider value={{ jobs, setJobs, loading, user, loginUser, logoutUser }}>
+    <AppContext.Provider value={{
+      jobs, setJobs, loading, user, loginUser, logoutUser,
+      showAuthModal, setShowAuthModal,
+      authModalTab, setAuthModalTab,
+      authRedirect, setAuthRedirect,
+      openLogin, openRegister, closeAuthModal,
+    }}>
       {children}
     </AppContext.Provider>
   )

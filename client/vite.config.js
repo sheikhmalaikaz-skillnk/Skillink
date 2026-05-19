@@ -6,4 +6,8 @@ export default defineConfig({
   resolve: {
     dedupe: ['react', 'react-dom', 'react-router-dom'],
   },
+  server: {
+    port: 5174,
+    strictPort: true,
+  },
 })
